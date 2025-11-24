@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Claim - Insurance Claims</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary: #007a4d;
+            --primary-hover: #006641;
+            --bg: #f6fbf7;
+            --card: #ffffff;
+            --border: #d6e9e0;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+        }
+        .sidebar {
+            width: 260px;
+            transition: all 0.3s ease;
+        }
+        .sidebar.collapsed {
+            margin-left: -260px;
+        }
+        .main-content {
+            margin-left: 260px;
+            transition: all 0.3s ease;
+        }
+        .main-content.expanded {
+            margin-left: 0;
+        }
+        .nav-item.active {
+            background-color: rgba(0, 122, 77, 0.1);
+            color: var(--primary);
+            border-left: 3px solid var(--primary);
+        }
+        .nav-item:hover:not(.active) {
+            background-color: rgba(0, 0, 0, 0.03);
+        }
+        .btn-primary {
+            background-color: var(--primary);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(0, 122, 77, 0.2);
+        }
+        .file-upload {
+            border: 2px dashed var(--border);
+            transition: all 0.3s ease;
+        }
+        .file-upload:hover {
+            border-color: var(--primary);
+            background-color: rgba(0, 122, 77, 0.05);
+        }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden">
+    <!-- Sidebar -->
+    <aside class="sidebar bg-white border-r border-gray-200 h-full fixed top-0 left-0 z-10">
+        <div class="p-4 border-b border-gray-200">
+            <div class="flex items-center space-x-3">
+                <div class="w-8 h-8 rounded-full bg-green-600 flex items-center justify-center text-white font-bold">IC</div>
+                <span class="text-lg font-semibold">Insurance Claims</span>
+            </div>
+        </div>
+        
+        <nav class="mt-6">
+            <div class="px-3 space-y-1">
+                <a href="dashboard.html" class="nav-item flex items-center px-4 py-2.5 text-sm font-medium text-gray-700 rounded-r-lg hover:bg-gray-50">
+                    <i class="fas fa-tachometer-alt w-5 mr-3 text-center"></i>
+                    Dashboard
+                </a>
+                <a href="claims.html" class="nav-item flex items-center px-4 py-2.5 text-sm font-medium text-gray-700 rounded-r-lg active">
+                    <i class="fas fa-file-alt w-5 mr-3 text-center"></i>
+                    Submit Claim
+                </a>
+                <a href="claim-status.html" class="nav-item flex items-center px-4 py-2.5 text-sm font-medium text-gray-700 rounded-r-lg hover:bg-gray-50">
+                    <i class="fas fa-list w-5 mr-3 text-center"></i>
+                    Claim Status
+                </a>
+                <a href="profile.html" class="nav-item flex items-center px-4 py-2.5 text-sm font-medium text-gray-700 rounded-r-lg hover:bg-gray-50">
+                    <i class="fas fa-user w-5 mr-3 text-center"></i>
+                    Profile
+                </a>
+                <a href="settings.html" class="nav-item flex items-center px-4 py-2.5 text-sm font-medium text-gray-700 rounded-r-lg hover:bg-gray-50">
+                    <i class="fas fa-cog w-5 mr-3 text-center"></i>
+                    Settings
+                </a>
+                <a href="index.html" class="nav-item flex items-center px-4 py-2.5 text-sm font-medium text-red-600 rounded-r-lg hover:bg-gray-50 mt-4">
+                    <i class="fas fa-sign-out-alt w-5 mr-3 text-center"></i>
+                    Logout
+                </a>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content flex-1 flex flex-col h-full overflow-hidden">
+        <!-- Topbar -->
+        <header class="bg-white border-b border-gray-200 py-3 px-6 flex items-center justify-between">
+            <div class="flex items-center">
+                <button id="sidebarToggle" class="text-gray-500 hover:text-gray-700 focus:outline-none mr-4">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+                <h1 class="text-xl font-semibold text-gray-800">Submit New Claim</h1>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <div class="relative">
+                    <input type="text" placeholder="Search..." class="pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-100 focus:border-green-300">
+                    <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                </div>
+                <button class="p-2 text-gray-500 hover:text-gray-700 relative">
+                    <i class="far fa-bell text-xl"></i>
+                    <span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+                </button>
+                <div class="flex items-center space-x-2 cursor-pointer">
+                    <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center text-green-700 font-semibold">JD</div>
+                    <span class="text-sm font-medium text-gray-700">John Doe</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Page Content -->
+        <main class="flex-1 overflow-y-auto p-6 bg-gray-50">
+            <div class="max-w-4xl mx-auto">
+                <!-- Progress Steps -->
+                <div class="mb-8">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 rounded-full bg-green-600 text-white flex items-center justify-center font-medium">1</div>
+                            <span class="ml-2 font-medium text-green-700">Claim Details</span>
+                        </div>
+                        <div class="h-1 flex-1 bg-green-100 mx-2"></div>
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 rounded-full border-2 border-gray-300 text-gray-500 flex items-center justify-center font-medium">2</div>
+                            <span class="ml-2 font-medium text-gray-500">Documents</span>
+                        </div>
+                        <div class="h-1 flex-1 bg-gray-200 mx-2"></div>
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 rounded-full border-2 border-gray-300 text-gray-500 flex items-center justify-center font-medium">3</div>
+                            <span class="ml-2 font-medium text-gray-500">Review</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                    <div class="p-6 border-b border-gray-200">
+                        <h2 class="text-lg font-semibold text-gray-800">Claim Information</h2>
+                        <p class="text-sm text-gray-500 mt-1">Please fill in the details of your claim below.</p>
+                    </div>
+                    
+                    <form id="claimForm" class="p-6 space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="claimType" class="block text-sm font-medium text-gray-700 mb-1">Claim Type <span class="text-red-500">*</span></label>
+                                <select id="claimType" required class="w-full form-select border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-100 focus:border-green-300 p-2">
+                                    <option value="" disabled selected>Select claim type</option>
+                                    <option value="vehicle">Vehicle Accident</option>
+                                    <option value="medical">Medical Claim</option>
+                                    <option value="property">Property Damage</option>
+                                    <option value="travel">Travel Insurance</option>
+                                    <option value="health">Health Insurance</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label for="incidentDate" class="block text-sm font-medium text-gray-700 mb-1">Incident Date <span class="text-red-500">*</span></label>
+                                <input type="date" id="incidentDate" required class="w-full form-input border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-100 focus:border-green-300 p-2">
+                            </div>
+                            
+                            <div>
+                                <label for="claimAmount" class="block text-sm font-medium text-gray-700 mb-1">Claim Amount ($) <span class="text-red-500">*</span></label>
+                                <input type="number" id="claimAmount" min="0" step="0.01" required class="w-full form-input border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-100 focus:border-green-300 p-2" placeholder="0.00">
+                            </div>
+                            
+                            <div>
+                                <label for="policyNumber" class="block text-sm font-medium text-gray-700 mb-1">Policy Number <span class="text-red-500">*</span></label>
+                                <input type="text" id="policyNumber" required class="w-full form-input border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-100 focus:border-green-300 p-2" placeholder="Enter policy number">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="incidentDescription" class="block text-sm font-medium text-gray-700 mb-1">Incident Description <span class="text-red-500">*</span></label>
+                            <textarea id="incidentDescription" rows="4" required class="w-full form-textarea border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-100 focus:border-green-300 p-2" placeholder="Please provide a detailed description of the incident..."></textarea>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Upload Supporting Documents</label>
+                            <div class="file-upload rounded-lg p-8 text-center cursor-pointer" id="fileUpload">
+                                <input type="file" id="fileInput" multiple class="hidden">
+                                <div class="flex flex-col items-center justify-center">
+                                    <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-3"></i>
+                                    <p class="text-sm text-gray-600 mb-1">Drag and drop files here or</p>
+                                    <button type="button" id="browseFiles" class="text-green-600 hover:text-green-700 font-medium">Browse Files</button>
+                                    <p class="text-xs text-gray-500 mt-2">Supports: JPG, PNG, PDF (Max 10MB)</p>
+                                </div>
+                            </div>
+                            <div id="fileList" class="mt-4 space-y-2">
+                                <!-- Files will be listed here -->
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <input id="termsAgreement" type="checkbox" required class="h-4 w-4 text-green-600 focus:ring-green-500 border-gray-300 rounded">
+                            <label for="termsAgreement" class="ml-2 block text-sm text-gray-700">
+                                I confirm that all information provided is accurate to the best of my knowledge. <span class="text-red-500">*</span>
+                            </label>
+                        </div>
+                        
+                        <div class="flex justify-end space-x-3 pt-4 border-t border-gray-200">
+                            <button type="button" class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 font-medium hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500">
+                                Save as Draft
+                            </button>
+                            <button type="submit" class="px-6 py-2 border border-transparent rounded-lg shadow-sm text-white font-medium bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500">
+                                Next: Upload Documents
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Help Section -->
+                <div class="mt-6 bg-blue-50 border-l-4 border-blue-400 p-4 rounded-r-lg">
+                    <div class="flex">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-info-circle text-blue-500 text-xl"></i>
+                        </div>
+                        <div class="ml-3">
+                            <h3 class="text-sm font-medium text-blue-800">Need help with your claim?</h3>
+                            <div class="mt-2 text-sm text-blue-700">
+                                <p>Contact our support team at <a href="tel:+1234567890" class="font-medium underline">+1 (234) 567-890</a> or <a href="mailto:support@insurance.com" class="font-medium underline">support@insurance.com</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl p-6 max-w-md w-full mx-4">
+            <div class="text-center">
+                <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-100">
+                    <i class="fas fa-check text-green-600 text-xl"></i>
+                </div>
+                <h3 class="text-lg font-medium text-gray-900 mt-3">Claim Submitted Successfully!</h3>
+                <div class="mt-2">
+                    <p class="text-sm text-gray-500">Your claim has been submitted and is being processed. You'll receive a confirmation email shortly.</p>
+                </div>
+                <div class="mt-4">
+                    <button type="button" id="modalClose" class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500">
+                        Back to Dashboard
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Toggle sidebar
+        document.getElementById('sidebarToggle').addEventListener('click', function() {
+            document.querySelector('.sidebar').classList.toggle('collapsed');
+            document.querySelector('.main-content').classList.toggle('expanded');
+        });
+
+        // File upload handling
+        const fileUpload = document.getElementById('fileUpload');
+        const fileInput = document.getElementById('fileInput');
+        const browseFiles = document.getElementById('browseFiles');
+        const fileList = document.getElementById('fileList');
+        const maxFileSize = 10 * 1024 * 1024; // 10MB
+        
+        // Open file dialog when clicking the upload area or browse button
+        [fileUpload, browseFiles].forEach(element => {
+            element.addEventListener('click', () => fileInput.click());
+        });
+
+        // Handle drag and drop
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            fileUpload.addEventListener(eventName, preventDefaults, false);
+        });
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        // Highlight drop area when item is dragged over it
+        ['dragenter', 'dragover'].forEach(eventName => {
+            fileUpload.addEventListener(eventName, highlight, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            fileUpload.addEventListener(eventName, unhighlight, false);
+        });
+
+        function highlight() {
+            fileUpload.classList.add('border-green-500', 'bg-green-50');
+        }
+
+        function unhighlight() {
+            fileUpload.classList.remove('border-green-500', 'bg-green-50');
+        }
+
+        // Handle dropped files
+        fileUpload.addEventListener('drop', handleDrop, false);
+
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            handleFiles(files);
+        }
+
+        // Handle file selection
+        fileInput.addEventListener('change', function() {
+            handleFiles(this.files);
+        });
+
+        function handleFiles(files) {
+            [...files].forEach(file => {
+                if (file.size > maxFileSize) {
+                    alert(`File ${file.name} is too large. Maximum file size is 10MB.`);
+                    return;
+                }
+                addFileToList(file);
+            });
+        }
+
+        function addFileToList(file) {
+            const fileItem = document.createElement('div');
+            fileItem.className = 'flex items-center justify-between p-3 bg-gray-50 rounded-lg';
+            
+            const fileInfo = document.createElement('div');
+            fileInfo.className = 'flex items-center';
+            
+            const fileIcon = document.createElement('i');
+            fileIcon.className = 'fas fa-file-alt text-gray-500 mr-3';
+            
+            const fileName = document.createElement('span');
+            fileName.className = 'text-sm text-gray-700';
+            fileName.textContent = file.name;
+            
+            const fileSize = document.createElement('span');
+            fileSize.className = 'text-xs text-gray-500 ml-2';
+            fileSize.textContent = formatFileSize(file.size);
+            
+            const removeBtn = document.createElement('button');
+            removeBtn.type = 'button';
+            removeBtn.className = 'text-red-500 hover:text-red-700';
+            removeBtn.innerHTML = '<i class="fas fa-times"></i>';
+            removeBtn.onclick = function() {
+                fileItem.remove();
+            };
+            
+            fileInfo.appendChild(fileIcon);
+            fileInfo.appendChild(fileName);
+            fileInfo.appendChild(fileSize);
+            
+            fileItem.appendChild(fileInfo);
+            fileItem.appendChild(removeBtn);
+            
+            fileList.appendChild(fileItem);
+        }
+        
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        // Form submission
+        document.getElementById('claimForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = {
+                claimType: document.getElementById('claimType').value,
+                incidentDate: document.getElementById('incidentDate').value,
+                claimAmount: document.getElementById('claimAmount').value,
+                policyNumber: document.getElementById('policyNumber').value,
+                incidentDescription: document.getElementById('incidentDescription').value,
+                files: Array.from(fileInput.files).map(file => file.name)
+            };
+            
+            // In a real app, you would send this data to a server
+            console.log('Form submitted:', formData);
+            
+            // Show success modal
+            document.getElementById('successModal').classList.remove('hidden');
+        });
+        
+        // Close modal and redirect to dashboard
+        document.getElementById('modalClose').addEventListener('click', function() {
+            document.getElementById('successModal').classList.add('hidden');
+            window.location.href = 'dashboard.html';
+        });
+    </script>
+</body>
+</html>
